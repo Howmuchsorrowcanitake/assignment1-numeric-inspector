@@ -1,6 +1,6 @@
 # assignment1-numeric-inspector
 Assignment 1: Numeric Data Inspector
-Student: Zamanbekova Danara | Course: Assembly Programming | Source file: src/numeric_inspector.asm
+Student: Zamanbekova Danara | Course: Assembly Programming | Source file: src/numeric_inspector_final.asm
 
 **A. Project Overview**
 The first assignment introduces x86-64 assembly using NASM and the SASM IDE. This covers how numbers are stored in memory, as well as how data is transmitted between memory and registers, and also how the CPU completes arithmetic operations. 
