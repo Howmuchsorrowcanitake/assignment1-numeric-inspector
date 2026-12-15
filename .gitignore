@@ -1,0 +1,16 @@
+# Compiled object files and NASM listings
+*.o
+*.obj
+*.lst
+
+# Executables
+*.exe
+*.out
+numeric_inspector
+
+# Debug and temporary files from SASM
+*.pdb
+*.ilk
+*.dbg
+*.tmp
+SASM/
