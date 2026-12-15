@@ -43,6 +43,71 @@ section .text
     mov rsi, [first_number]
     mov rdi, [second_number]
     
-    ret
+    ; TASK 2: Store and inspect values
+    mov [byte_copy], r8
+    mov [word_copy], r9
+    mov [dword_copy], r10
+    mov [qword_copy], r11
+    mov [first_copy], rsi
+    mov [second_copy], rdi
+ 
+; verify: reload each copy and compare with the original register
+    mov   qword [verify_flag], 0          ; assume failure until proven otherwise
+    mov   rax, [byte_copy]
+    cmp   rax, r8
+    jne   verify_done
+    mov   rax, [word_copy]
+    cmp   rax, r9
+    jne   verify_done
+    mov   rax, [dword_copy]
+    cmp   rax, r10
+    jne   verify_done
+    mov   rax, [qword_copy]
+    cmp   rax, r11
+    jne   verify_done
+    mov   rax, [first_copy]
+    cmp   rax, rsi
+    jne   verify_done
+    mov   rax, [second_copy]
+    cmp   rax, rdi
+    jne   verify_done
+    mov   qword [verify_flag], 1       
+    
+ verify_done:
+ ; Part C: Arithmetic
+ ; c 1.1: Addition
+    mov rax, rsi
+    add rax, rdi
+    mov [sum_result], rax
+ 
+ ; c 1.2: Substraction
+    mov rax, rsi
+    sub rax, rdi
+    mov [difference_result], rax
+    
+ ; c 1.3: Multiplication
+    mov rax, rsi
+    imul rax, rdi
+    mov [product_result], rax
+    
+ ;c 1.4: Unsigned division
+     mov rax, rsi
+     xor edx, edx
+     div edi
+     mov [quotient], rax
+     mov [remainder], rdx
+ 
+ ;c 2.1 signed addition
+    mov rax, [signed_number]
+    add rax, rdi
+    mov [signed_result], rax
+ 
+    mov rax, rsi
+    imul rax, MULTIPLIER
+    mov [scaled_result], rax
+    
+    mov rax, rsi        ; делимое (младшие 64 бита)
+    xor edx, edx        
+    div rdi
     
 
