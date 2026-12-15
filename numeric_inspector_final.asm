@@ -90,12 +90,12 @@ section .text
     imul rax, rdi
     mov [product_result], rax
     
- ;c 1.4: Unsigned division
-     mov rax, rsi
-     xor edx, edx
-     div edi
-     mov [quotient], rax
-     mov [remainder], rdx
+; c 1.4: Unsigned division
+    mov rax, rsi        ; dividend = 125
+    xor edx, edx        
+    div rdi             ; unsigned divide by 8
+    mov [quotient], rax ; 15
+    mov [remainder], rdx ; 5
  
  ;c 2.1 signed addition
     mov rax, [signed_number]
