@@ -30,6 +30,19 @@ section .data
          
     mov [quotient], rax
     mov [remainder], rdx
+section .text
+ global main
+ 
+ 
+ main: 
+; TASK 1: Load values into registers 
+    movzx r8, byte [byte_value]
+    movzx r9, word [word_value]
+    mov r10d, [dword_value]
+    mov r11, [qword_value]
+    mov rsi, [first_number]
+    mov rdi, [second_number]
+    
     ret
     
 
