@@ -104,5 +104,9 @@ section .data
     imul rax, MULTIPLIER
     mov [scaled_result], rax
     
-    xor eax, eax ;return 0 
+    mov rax, rsi        ; делимое (младшие 64 бита)
+    xor edx, edx        
+    div rdi           
+    mov [quotient], rax
+    mov [remainder], rdx
     ret
